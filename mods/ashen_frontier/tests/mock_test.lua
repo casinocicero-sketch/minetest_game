@@ -1,3 +1,4 @@
+-- luacheck: max_line_length 200
 -- Fake engine API for static integration validation of the expansion registrations.
 local found={nodes={},entities={},crafts={},biomes={},decorations={},ores={},commands={},tools={},items={}}
 local mt={}
