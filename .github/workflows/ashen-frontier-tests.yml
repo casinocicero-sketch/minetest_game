@@ -1,0 +1,24 @@
+name: Ashen Frontier Lua Tests
+on:
+  push:
+    paths:
+      - 'mods/ashen_frontier/**'
+      - '.github/workflows/ashen-frontier-tests.yml'
+  pull_request:
+    paths:
+      - 'mods/ashen_frontier/**'
+      - '.github/workflows/ashen-frontier-tests.yml'
+
+jobs:
+  lua-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lua
+        run: sudo apt-get update && sudo apt-get install -y lua5.3
+      - name: Check syntax
+        run: luac5.3 -p mods/ashen_frontier/init.lua
+      - name: Test registrations
+        run: lua5.3 mods/ashen_frontier/tests/mock_test.lua mods/ashen_frontier/init.lua
+      - name: Test quest and guardian mechanics
+        run: lua5.3 mods/ashen_frontier/tests/behavior_test.lua mods/ashen_frontier/init.lua
