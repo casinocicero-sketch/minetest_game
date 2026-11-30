@@ -1,8 +1,9 @@
+-- luacheck: max_line_length 200
 -- Luanti API contract mock for offline behavior checks (not an engine test).
 local M={nodes={},entities={},items={},tools={},commands={},crafts={},biomes={},decorations={},ores={}}
 local mt={}
 local store={}
-local dnode,cnode,player,calls
+local dnode,player,calls
 function mt.get_translator()return function(s)return s end end
 function mt.get_mod_storage()return {get_int=function(_,k)return store[k] or 0 end,set_int=function(_,k,v)store[k]=v end}end
 function mt.get_mapgen_setting()return 'v7'end
@@ -10,7 +11,7 @@ local function named(kind) return function(name,def)assert(not M[kind][name]);M[
 mt.register_node=named('nodes');mt.register_entity=named('entities');mt.register_tool=named('tools');mt.register_craftitem=named('items');mt.register_chatcommand=named('commands')
 local function list(kind)return function(d)M[kind][#M[kind]+1]=d end end
 mt.register_craft=list('crafts');mt.register_ore=list('ores');mt.register_biome=list('biomes');mt.register_decoration=list('decorations')
-function mt.register_on_craft(f)cnode=f end
+function mt.register_on_craft(_) end
 function mt.register_on_dignode(f)dnode=f end
 function mt.register_on_joinplayer(f)end
 function mt.after(n,f) end
